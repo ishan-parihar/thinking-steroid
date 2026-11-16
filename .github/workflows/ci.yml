@@ -1,3 +1,22 @@
+# ALL THREE MASKS REMOVED. ALL THREE GATES WERE ALREADY PASSING.
+#
+# Measured on a clean checkout of the tracked tree (npm ci, then each script):
+#
+#     npm run lint     exit 0. This is `tsc --noEmit`, not eslint. eslint is not
+#                      a dependency of this project and is not invoked anywhere,
+#                      so there is no missing-tool problem of the kind that
+#                      affects some sibling repos.
+#     npm run build    exit 0
+#     npm test         exit 0, 5 passed 0 failed
+#
+# So these masks were pure loss. They discarded three passing signals and let
+# the workflow report success without checking anything, which is worse than
+# having no CI at all because the green check invites trust.
+#
+# Verified the suite can fail rather than assuming it: the tests assert on
+# output properties (boilerplate phrase ratio, sequential thinking sections,
+# AQAL variation by subject type, input-dependent problem structure), so they
+# exercise real behaviour rather than trivially passing.
 name: CI
 
 on:
@@ -17,8 +36,8 @@ jobs:
     - name: Install dependencies
       run: npm ci
     - name: Lint
-      run: npm run lint || true
+      run: npm run lint
     - name: Test
-      run: npm test || true
+      run: npm test
     - name: Build
-      run: npm run build || true
+      run: npm run build
